@@ -10,7 +10,6 @@ import Faq from './components/Faq.jsx';
 import Install from './components/Install.jsx';
 import Footer from './components/Footer.jsx';
 import InstallDialog from './components/InstallDialog.jsx';
-import { startDownload } from './install-guide.js';
 
 const THEME_KEY = 'bd-job-autofill-theme';
 
@@ -40,15 +39,16 @@ export default function App() {
     if (meta) meta.setAttribute('content', dark ? '#1a2320' : '#e7ece8');
   }, [dark]);
 
-  const handleDownload = useCallback((target = 'chrome') => {
-    startDownload(target);
-    setDownloadTarget(target);
-  }, []);
+  // The download itself is a real <a download> link; this only opens the guide.
+  const handleDownload = useCallback((target = 'chrome') => setDownloadTarget(target), []);
 
   const closeDialog = useCallback(() => setDownloadTarget(null), []);
 
   return (
     <div className="page">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <Nav dark={dark} onToggleTheme={() => setDark((value) => !value)} />
       <main id="main">
         <Hero dark={dark} onDownload={handleDownload} />

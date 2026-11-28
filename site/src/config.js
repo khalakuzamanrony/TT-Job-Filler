@@ -3,7 +3,10 @@
  * Set VITE_REPO_URL at build time (the Pages workflow does this), or let the
  * page infer it when served from `<user>.github.io/<repo>/`.
  */
-const envUrl = (import.meta.env.VITE_REPO_URL || '').trim().replace(/\/+$/, '');
+const normalizeRepoUrl = (value) =>
+  (value || '').trim().replace(/\/+$/, '').replace(/\.git$/, '');
+
+const envUrl = normalizeRepoUrl(import.meta.env.VITE_REPO_URL);
 
 function repoFromGitHubPages() {
   if (typeof window === 'undefined') return '';
@@ -12,7 +15,7 @@ function repoFromGitHubPages() {
   const owner = host.slice(0, -'.github.io'.length);
   const repo = window.location.pathname.split('/').filter(Boolean)[0];
   if (!owner || !repo) return '';
-  return `https://github.com/${owner}/${repo}`;
+  return normalizeRepoUrl(`https://github.com/${owner}/${repo}`);
 }
 
 export const REPO_URL = envUrl || repoFromGitHubPages();

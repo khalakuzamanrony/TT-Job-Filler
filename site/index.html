@@ -10,6 +10,27 @@
     />
     <meta name="theme-color" content="#e7ece8" />
     <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        if (localStorage.getItem('bd-job-autofill-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {
+        /* storage can be unavailable */
+      }
+    </script>
+    <style>
+      /* Paint the page background before the bundle and CSS arrive. */
+      html {
+        background: #e7ece8;
+      }
+      html[data-theme='dark'] {
+        background: #1b2420;
+      }
+      body {
+        margin: 0;
+      }
+    </style>
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="BD Job Autofill — Stop retyping. Start applying." />
@@ -25,7 +46,6 @@
     />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

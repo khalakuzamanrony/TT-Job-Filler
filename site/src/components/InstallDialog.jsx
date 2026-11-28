@@ -1,11 +1,12 @@
 import { useEffect, useRef } from 'react';
-import { Button, Divider } from 'ui-neumorphism';
+import { Divider } from 'ui-neumorphism';
 import { Icon } from '../icons.jsx';
 import {
   APP_VERSION,
   FIREFOX_STEPS,
   RELEASE_STEPS,
   TARGETS,
+  downloadUrl,
 } from '../install-guide.js';
 
 export default function InstallDialog({ dark, target, onClose, onDownload }) {
@@ -79,19 +80,16 @@ export default function InstallDialog({ dark, target, onClose, onDownload }) {
           <span>Build</span>
           <div className="modal-browser-buttons">
             {Object.values(TARGETS).map((item) => (
-              <Button
+              <a
                 key={item.id}
-                dark={dark}
-                rounded
-                size="small"
-                outlined={item.id !== target}
-                active={item.id === target}
-                color={item.id === target ? '#0c6b45' : undefined}
-                className={item.id === target ? 'is-selected-build' : ''}
+                href={downloadUrl(item.id)}
+                download={item.file}
                 onClick={() => onDownload(item.id)}
+                className={`build-switch ${item.id === target ? 'is-selected-build' : ''}`}
+                aria-current={item.id === target ? 'true' : undefined}
               >
                 {item.short}
-              </Button>
+              </a>
             ))}
           </div>
         </div>

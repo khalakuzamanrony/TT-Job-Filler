@@ -3,6 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "description": "Privacy-first browser extension that autofills Bangladesh government job application forms from a local applicant profile.",
+  "homepage": "https://bd-jobfiller.netlify.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khalakuzamanrony/TT-Job-Filler.git"
+  },
+  "bugs": {
+    "url": "https://github.com/khalakuzamanrony/TT-Job-Filler/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=20"

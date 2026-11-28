@@ -7,6 +7,7 @@ import {
   RELEASE_STEPS,
   TARGETS,
   USE_STEPS,
+  downloadUrl,
 } from '../install-guide.js';
 
 export default function Install({ dark, onDownload }) {
@@ -42,7 +43,12 @@ export default function Install({ dark, onDownload }) {
             </p>
 
             <div className="download-stack">
-              <button type="button" className="dl-button dl-primary" onClick={() => onDownload('chrome')}>
+              <a
+                className="dl-button dl-primary"
+                href={downloadUrl('chrome')}
+                download={TARGETS.chrome.file}
+                onClick={() => onDownload('chrome')}
+              >
                 <span className="dl-icon">
                   <Icon name="download" size={21} />
                 </span>
@@ -51,9 +57,14 @@ export default function Install({ dark, onDownload }) {
                   <small>{TARGETS.chrome.file}</small>
                 </span>
                 <Icon name="arrow-right" size={18} className="dl-arrow" />
-              </button>
+              </a>
 
-              <button type="button" className="dl-button" onClick={() => onDownload('firefox')}>
+              <a
+                className="dl-button"
+                href={downloadUrl('firefox')}
+                download={TARGETS.firefox.file}
+                onClick={() => onDownload('firefox')}
+              >
                 <span className="dl-icon dl-icon-soft">
                   <Icon name="globe" size={20} />
                 </span>
@@ -62,7 +73,7 @@ export default function Install({ dark, onDownload }) {
                   <small>{TARGETS.firefox.file}</small>
                 </span>
                 <Icon name="arrow-right" size={18} className="dl-arrow" />
-              </button>
+              </a>
             </div>
 
             <p className="install-hint">
@@ -98,9 +109,14 @@ export default function Install({ dark, onDownload }) {
                   </li>
                 ))}
               </ol>
-              <button type="button" className="btn btn-ghost btn-sm" onClick={() => onDownload('firefox')}>
+              <a
+                className="btn btn-ghost btn-sm"
+                href={downloadUrl('firefox')}
+                download={TARGETS.firefox.file}
+                onClick={() => onDownload('firefox')}
+              >
                 <Icon name="download" size={15} /> Download the Firefox zip
-              </button>
+              </a>
             </details>
           </Card>
 

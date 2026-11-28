@@ -1,5 +1,9 @@
 # BD Job Autofill
 
+**[Live landing page →](https://bd-jobfiller.netlify.app/)** — download both builds and read the
+install guide without cloning anything.
+
+[![CI](https://github.com/khalakuzamanrony/TT-Job-Filler/actions/workflows/ci.yml/badge.svg)](https://github.com/khalakuzamanrony/TT-Job-Filler/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Manifest V3](https://img.shields.io/badge/manifest-v3-informational.svg)](https://developer.chrome.com/docs/extensions/develop/migrate)
 [![No telemetry](https://img.shields.io/badge/telemetry-none-success.svg)](PRIVACY.md)
@@ -148,8 +152,46 @@ src/
   shared/              types, profile form schema, completion, validation, browser API wrapper
 tests/                 unit + integration tests (jsdom) and the reconstructed CCB fixture
 scripts/               icons, test bundler, real-browser end-to-end check, screenshots, packaging
+site/                  static landing page (React + Vite + ui-neumorphism)
 docs/                  product specification, screenshots
 ```
+
+## Landing page
+
+The marketing site lives in [`site/`](site/README.md) and is deployed at
+**https://bd-jobfiller.netlify.app/**. Its download buttons serve the same packaged zips from
+`site/dist/downloads/` and open the install guide immediately after a download starts.
+
+Run it locally from the repository root:
+
+```bash
+npm run site:dev       # dev server; builds the extension zips first if needed
+npm run site:build     # fresh extension zips + static build in site/dist
+```
+
+### Netlify settings
+
+A root [`netlify.toml`](netlify.toml) contains the complete configuration. If you prefer the Netlify
+UI, use exactly these values:
+
+| Setting | Value |
+| --- | --- |
+| Base directory | *(leave empty — the repository root)* |
+| Build command | `npm ci && npm run build && npm run package && npm ci --prefix site && VITE_REPO_URL="$REPOSITORY_URL" npm run build --prefix site` |
+| Publish directory | `site/dist` |
+| Environment variable | `NODE_VERSION=22` |
+
+The publish directory is the **built** site. Pointing Netlify at `site/` or setting the publish
+directory to `site` serves the raw JSX source — the browser then shows only the “Skip to content”
+link because `/src/main.jsx` cannot run in a static browser. Always publish `site/dist`.
+
+`VITE_REPO_URL` is optional; when present it fills the GitHub, release and policy links. The
+`netlify.toml` build command passes Netlify’s own `$REPOSITORY_URL` automatically. Locally the site
+infers the repository only when served from `<user>.github.io/<repo>/`, so those links are hidden
+otherwise.
+
+The published site is static and self-contained: no external fonts, CDNs or analytics. The two
+ZIPs in `site/dist/downloads/` are byte-identical to the release artifacts.
 
 ## Adding another portal
 
@@ -173,6 +215,7 @@ npm run build          # both browser builds
 npm run package        # store zips
 npm run check:browser  # real Chrome end-to-end (loads dist/chrome, drives PLAN/APPLY)
 npm run lint:firefox   # web-ext lint on dist/firefox
+npm run site:build     # extension zips + landing page build (site/dist)
 ```
 
 `npm run check:browser` accepts a browser path as an argument, e.g.

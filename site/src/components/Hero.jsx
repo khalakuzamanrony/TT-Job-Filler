@@ -1,6 +1,7 @@
 import { Button, Card, ProgressCircular } from 'ui-neumorphism';
 import { Icon } from '../icons.jsx';
-import { APP_VERSION } from '../install-guide.js';
+import { APP_VERSION, TARGETS, downloadUrl } from '../install-guide.js';
+import { REPO_URL } from '../config.js';
 
 const STATS = [
   { value: '70', label: 'form fields mapped' },
@@ -42,19 +43,29 @@ export default function Hero({ dark, onDownload }) {
           </p>
 
           <div className="hero-cta">
-            <button
-              type="button"
+            <a
               className="btn btn-primary btn-lg"
+              href={downloadUrl('chrome')}
+              download={TARGETS.chrome.file}
               onClick={() => onDownload('chrome')}
             >
               <Icon name="download" size={18} />
               Download v{APP_VERSION}
-            </button>
+            </a>
             <a className="btn btn-ghost btn-lg" href="#how-it-works">
               See how it works
               <Icon name="arrow-right" size={18} />
             </a>
           </div>
+
+          {REPO_URL ? (
+            <p className="hero-source">
+              <Icon name="github" size={14} />
+              <a href={REPO_URL} target="_blank" rel="noreferrer">
+                Open source on GitHub
+              </a>
+            </p>
+          ) : null}
 
           <ul className="hero-assurances" aria-label="Key promises">
             <li>

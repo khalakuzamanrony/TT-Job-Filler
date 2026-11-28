@@ -1,0 +1,21 @@
+[build]
+  # Build from the repository root (leave Netlify's Base directory empty) so the
+  # extension zips and the site can be produced in one pass.
+  command = "npm ci && npm run build && npm run package && npm ci --prefix site && VITE_REPO_URL=\"$REPOSITORY_URL\" npm run build --prefix site"
+  publish = "site/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/downloads/*.zip"
+  [headers.values]
+    Content-Disposition = "attachment"
+    Cache-Control = "public, max-age=3600"

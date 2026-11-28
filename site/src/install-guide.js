@@ -25,18 +25,6 @@ export function downloadUrl(target) {
   return `${import.meta.env.BASE_URL}downloads/${TARGETS[target].file}`;
 }
 
-/** Starts the browser download without navigating away from the page. */
-export function startDownload(target = 'chrome') {
-  const build = TARGETS[target] || TARGETS.chrome;
-  const anchor = document.createElement('a');
-  anchor.href = downloadUrl(build.id);
-  anchor.download = build.file;
-  anchor.rel = 'noopener';
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-}
-
 export const RELEASE_STEPS = [
   {
     title: 'Unzip the download',

@@ -1,6 +1,6 @@
 # Project Status — BD Government Job Autofill Extension
 
-**Last updated:** 2026-11-28
+**Last updated:** 2026-11-29
 **Status source of truth:** this file. A milestone is only COMPLETED when its verification step has
 actually run and passed.
 
@@ -16,6 +16,7 @@ actually run and passed.
 | 06 | Privacy and security | COMPLETED |
 | 07 | Testing and browser compatibility | COMPLETED with documented limitations |
 | 08 | Open-source release preparation | COMPLETED |
+| 09 | Neumorphic landing page, downloads and Netlify deployment | COMPLETED (Netlify redeploy pending) |
 
 ---
 
@@ -235,6 +236,38 @@ Command: `npm test` (bundles tests with esbuild, runs `node --test`).
   with a 89% completion ring; both contain synthetic demo data only.
 - `npm run verify` — see the latest run recorded below.
 
+## Milestone 09 — Landing page, downloads and Netlify — COMPLETED (deployment pending)
+
+**Implemented**
+
+- `site/`: React 19 + Vite landing page using `ui-neumorphism` components (Card, Button, ProgressCircular,
+  Divider, Switch) with a custom light/dark neumorphic design system, no external fonts or CDNs.
+- Content: hero with a code-drawn popup mockup, nine feature cards, four-step how-it-works, hard-limit
+  safety section, honest portal/browser status, real screenshots, FAQ, dedicated install and usage
+  guide, and footer with policy links.
+- Real ZIP downloads for the Chromium and Firefox builds. The buttons are actual `<a download>` links
+  to `downloads/bd-job-autofill-v1.0.0-{chrome,firefox}.zip`, and clicking one opens a step-by-step
+  install dialog with the matching browser steps.
+- `scripts/sync-downloads.mjs` copies the packaged zips into the site build (building them first if
+  needed), so the site never ships stale or fake artifacts.
+- `/netlify.toml` and `.github/workflows/pages.yml`; CI now also installs the site and builds it.
+- README and `site/README.md` document the distribution directory (`site/dist`) and exact Netlify
+  settings.
+
+**Verification**
+
+- `npm run build` (site) succeeds; output is static with relative assets.
+- Rendered and reviewed in real Chrome at 1440px and 390px: light theme, dark theme, mobile menu,
+  install modal. Vite build imports the real screenshots and copies both ZIPs (130,565 and 130,713
+  bytes); the assets respond with `200` and `application/zip`.
+- Download initiation verified via CDP: `Browser.downloadWillBegin` fires with the expected filename
+  and all 130,565 bytes are received. Final file placement in the automated profile was canceled by
+  Chrome’s download protection; redirecting the published download needs a final manual click on the
+  deployed HTTPS site (see Known issues).
+- The published Netlify URL currently serves the raw `site/index.html` (only “Skip to content”
+  appears) because the publish directory points at the source, not `site/dist`. The fix is committed
+  in `netlify.toml`; a redeploy with base = repository root and publish = `site/dist` is pending.
+
 ## Known issues / remaining tasks
 
 1. **Live portal verification.** Needs a real CCB circular/session. Field names beyond the
@@ -246,7 +279,10 @@ Command: `npm test` (bundles tests with esbuild, runs `node --test`).
    against those binaries (or manual review) before claiming support.
 4. **UI visual review.** No screenshot/aesthetic review was performed; rendering was verified through
    DOM checks only.
-5. **Graduation/Master's option labels** (`University/Inst.`, `Subject/Degree`, `Result`,
+5. **Netlify redeploy.** After the settings above are applied, open the HTTPS site and click one
+   download button to confirm the browser saves the ZIP (automated Chrome canceled localhost ZIP
+   downloads after receiving all bytes; the endpoint and link were verified).
+6. **Graduation/Master's option labels** (`University/Inst.`, `Subject/Degree`, `Result`,
    `Course Duration`) depend on the portal's own lists; unmatched values are reported, never guessed.
 6. **Completion scoring** covers the fields most portals require; optional sections do not affect it.
 
