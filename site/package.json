@@ -1,0 +1,25 @@
+{
+  "name": "bd-job-autofill-site",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static landing page for the BD Job Autofill browser extension.",
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/sync-downloads.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/sync-downloads.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "ui-neumorphism": "^2.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^5.0.2",
+    "vite": "^7.1.3"
+  }
+}

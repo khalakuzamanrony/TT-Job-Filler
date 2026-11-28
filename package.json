@@ -19,6 +19,8 @@
     "lint:firefox": "npx --yes web-ext@8.3.0 lint --source-dir dist/firefox --self-hosted",
     "package": "node scripts/package.mjs",
     "screenshots": "node scripts/screenshots.mjs",
+    "site:dev": "npm --prefix site run dev",
+    "site:build": "npm run build && npm run package && npm --prefix site run build",
     "verify": "npm run typecheck && npm run test && npm run build"
   },
   "keywords": [
