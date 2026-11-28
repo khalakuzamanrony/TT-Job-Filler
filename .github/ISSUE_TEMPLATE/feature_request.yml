@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest an improvement to the extension or a new supported portal
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the applicant's need, not a specific implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - CCB Teletalk adapter
+        - New portal
+        - Autofill engine
+        - Profile page
+        - Popup
+        - Data import/export
+        - Build, tests, or docs
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: portal-url
+    attributes:
+      label: Portal URL (for a new portal)
+      placeholder: https://...
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Safety constraints
+      options:
+        - label: This request does not involve CAPTCHA/OTP/password filling, ticking the declaration, or auto-submitting a form.
+          required: true
+        - label: This request does not require sending profile data to a server.
+          required: true

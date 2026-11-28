@@ -1,0 +1,91 @@
+name: Bug report
+description: Something is wrong with detection, autofill, or the profile page
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Remove every personal detail before posting — no NID numbers, mobile
+        numbers, addresses, or filled applications. The popup report only contains field labels, so
+        it is safe to paste.
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome / Chromium
+        - Microsoft Edge
+        - Brave
+        - Opera
+        - Firefox
+        - Other (describe below)
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version
+      description: For example 158.0.8127.37
+    validations:
+      required: true
+
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version
+      description: Shown on the extensions page, e.g. 1.0.0
+    validations:
+      required: true
+
+  - type: input
+    id: portal
+    attributes:
+      label: Portal and form
+      placeholder: https://ccb.teletalk.com.bd/... — application form
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the application form
+        2. Click the toolbar icon
+        3. Click Review & Autofill
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the popup report text (labels and reasons only) if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Console errors without personal data, a screenshot of the empty form, etc.
+
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I have removed all personal data (names, NID, mobile, address) from this report.
+          required: true
+        - label: This is not a security or privacy vulnerability (those go through SECURITY.md).
+          required: true

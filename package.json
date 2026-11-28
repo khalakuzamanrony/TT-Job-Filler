@@ -1,0 +1,43 @@
+{
+  "name": "bd-govt-job-autofill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Privacy-first browser extension that autofills Bangladesh government job application forms from a local applicant profile.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "build": "npm run icons && node build.mjs --all",
+    "build:dev": "node build.mjs --all --dev",
+    "build:chrome": "npm run icons && node build.mjs --target chrome",
+    "build:firefox": "npm run icons && node build.mjs --target firefox",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/build-tests.mjs && node --test build-tests/*.test.cjs",
+    "check:browser": "node scripts/browser-check.mjs",
+    "lint:firefox": "npx --yes web-ext@8.3.0 lint --source-dir dist/firefox --self-hosted",
+    "package": "node scripts/package.mjs",
+    "screenshots": "node scripts/screenshots.mjs",
+    "verify": "npm run typecheck && npm run test && npm run build"
+  },
+  "keywords": [
+    "browser-extension",
+    "webextension",
+    "chrome-extension",
+    "firefox-addon",
+    "manifest-v3",
+    "autofill",
+    "bangladesh",
+    "bangladesh-government",
+    "teletalk",
+    "privacy"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/jsdom": "^21.1.7",
+    "esbuild": "^0.24.2",
+    "jsdom": "^25.0.1",
+    "typescript": "^5.7.2"
+  }
+}

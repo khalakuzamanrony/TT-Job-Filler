@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Applicant Profile — BD Job Autofill</title>
+    <link rel="stylesheet" href="profile.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3.5h8.5L18 7v13.5H6z" />
+            <path d="M14 3.5V7h4" />
+            <path d="M9 12.5l2 2 4-4" />
+          </svg>
+        </div>
+        <div>
+          <h1>BD Job Autofill</h1>
+          <p>Applicant profile</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="save-state" id="save-state" aria-live="polite">Loading…</span>
+        <button class="secondary" id="export-button" type="button">Export backup</button>
+        <button class="secondary" id="import-button" type="button">Import backup</button>
+        <button class="primary" id="save-button" type="button">Save profile</button>
+      </div>
+    </header>
+
+    <div class="notices" id="notices" role="status" aria-live="polite"></div>
+
+    <section class="welcome" id="welcome" hidden>
+      <div class="welcome-copy">
+        <h2>Your details, entered once.</h2>
+        <p>
+          Fill in this profile and the extension can complete supported Bangladesh government job
+          application forms for you. Everything you type here stays in this browser.
+        </p>
+        <ul>
+          <li>Only form fields you review are filled — you click Autofill every time.</li>
+          <li>CAPTCHA, the legal declaration, payment, and Submit are always left to you.</li>
+          <li>You can edit or delete any value later, and export a backup file.</li>
+        </ul>
+        <button class="primary" id="welcome-start" type="button">Start with personal information</button>
+      </div>
+      <div class="welcome-card">
+        <p class="eyebrow">Where does my data go?</p>
+        <p>Nowhere. There is no server, no account, and no analytics.</p>
+        <p class="muted">
+          It is stored unencrypted in this browser profile, so treat it like any other file on this
+          computer.
+        </p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="completion-card">
+          <p class="eyebrow">Profile completion</p>
+          <div class="completion-row">
+            <strong id="completion-percent">0%</strong>
+            <span class="muted" id="completion-detail">No details saved yet</span>
+          </div>
+          <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="completion-progress">
+            <div class="progress-fill" id="completion-fill"></div>
+          </div>
+        </div>
+        <nav id="section-nav" aria-label="Profile sections"></nav>
+        <p class="sidebar-note">
+          Stored locally in this browser. Not encrypted at rest. Never sent to a server.
+        </p>
+      </aside>
+
+      <main class="content">
+        <div id="sections"></div>
+        <div class="footer-actions">
+          <button class="primary" id="save-button-bottom" type="button">Save profile</button>
+          <span class="muted">Saved changes are available to autofill immediately.</span>
+        </div>
+      </main>
+    </div>
+
+    <input type="file" id="import-file" accept="application/json,.json" hidden />
+
+    <dialog id="delete-dialog" class="dialog">
+      <form method="dialog">
+        <h2>Delete all saved data?</h2>
+        <p>
+          This deletes your applicant profile and settings from this browser. Export a backup first
+          if you may need the data again.
+        </p>
+        <label class="dialog-label" for="delete-confirm-input">
+          Type <strong>DELETE</strong> to confirm
+        </label>
+        <input id="delete-confirm-input" autocomplete="off" spellcheck="false" />
+        <div class="dialog-actions">
+          <button class="secondary" value="cancel" type="submit">Cancel</button>
+          <button class="danger" id="delete-confirm-button" value="delete" type="submit" disabled>
+            Delete everything
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="profile.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>BD Job Autofill</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 3.5h8.5L18 7v13.5H6z" />
+          <path d="M14 3.5V7h4" />
+          <path d="M9 12.5l2 2 4-4" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>BD Job Autofill</h1>
+        <p>Bangladesh government job applications</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card" id="site-card" aria-live="polite">
+        <div class="card-row">
+          <span class="dot" id="site-dot"></span>
+          <div class="grow">
+            <p class="eyebrow">Current page</p>
+            <p class="value" id="site-host">Checking…</p>
+            <p class="muted" id="site-status">Looking for a supported application form.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="profile-card">
+        <div class="card-row">
+          <div class="grow">
+            <p class="eyebrow">Applicant profile</p>
+            <p class="value" id="profile-summary">Loading…</p>
+          </div>
+          <div class="ring" id="profile-ring" aria-hidden="true">
+            <span id="profile-percent">0%</span>
+          </div>
+        </div>
+        <div class="progress" role="progressbar" aria-labelledby="profile-summary" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="profile-progress">
+          <div class="progress-fill" id="profile-progress-fill"></div>
+        </div>
+        <p class="muted" id="profile-missing"></p>
+      </section>
+
+      <div class="actions">
+        <button class="primary" id="review-button" type="button" disabled>Review &amp; Autofill</button>
+        <div class="actions-secondary">
+          <button class="secondary" id="open-profile" type="button">Open My Profile</button>
+          <button class="ghost" id="manage-data" type="button">Manage Data</button>
+        </div>
+      </div>
+
+      <section class="panel" id="review-panel" hidden>
+        <div class="panel-head">
+          <h2>Review before filling</h2>
+          <button class="icon-button" id="close-review" type="button" aria-label="Close review">×</button>
+        </div>
+        <p class="muted" id="review-intro"></p>
+        <div class="options" id="review-options"></div>
+        <div class="review-list" id="review-list"></div>
+        <div class="panel-actions">
+          <button class="primary" id="fill-button" type="button">Fill approved fields</button>
+          <p class="muted tiny">Fields not listed here are left untouched. Nothing is submitted.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="result-panel" hidden>
+        <div class="panel-head">
+          <h2>Autofill result</h2>
+          <button class="icon-button" id="close-result" type="button" aria-label="Close result">×</button>
+        </div>
+        <div class="result-summary" id="result-summary"></div>
+        <div class="review-list" id="result-list"></div>
+        <div class="notice">
+          CAPTCHA, the declaration checkbox, payment, and the final Submit stay in your hands.
+        </div>
+        <div class="panel-actions">
+          <button class="secondary" id="review-again" type="button">Review again</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="lock" aria-hidden="true">🔒</span>
+      Saved in this browser only. Never sent to a server.
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

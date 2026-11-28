@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck, test and build
+        run: npm run verify
+
+      - name: Lint Firefox build
+        run: npx --yes web-ext@8.3.0 lint --source-dir dist/firefox --self-hosted
+
+      - name: Package store zips
+        run: npm run package
+
+      - name: Upload builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-builds
+          path: |
+            dist/*.zip
+            dist/chrome
+            dist/firefox
+          if-no-files-found: error
+          retention-days: 14

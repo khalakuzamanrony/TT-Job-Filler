@@ -1,0 +1,54 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check tag matches package version
+        run: |
+          node -e "
+            const pkg = require('./package.json');
+            const tag = process.env.GITHUB_REF_NAME;
+            if (tag !== 'v' + pkg.version) {
+              console.error('Tag ' + tag + ' does not match package.json version ' + pkg.version);
+              process.exit(1);
+            }
+          "
+
+      - name: Typecheck, test and build
+        run: npm run verify
+
+      - name: Lint Firefox build
+        run: npx --yes web-ext@8.3.0 lint --source-dir dist/firefox --self-hosted
+
+      - name: Package store zips
+        run: npm run package
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.zip \
+            --title "BD Job Autofill $GITHUB_REF_NAME" \
+            --generate-notes
