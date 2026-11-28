@@ -31,9 +31,9 @@ export default function Hero({ dark, onDownload }) {
           </span>
 
           <h1>
-            Stop retyping.
+            Type once.
             <br />
-            <span className="ink-accent">Start applying.</span>
+            <span className="ink-accent">Use forever.</span>
           </h1>
 
           <p className="lede">
